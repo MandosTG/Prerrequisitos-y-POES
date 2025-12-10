@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual SIS 2023 - Material de Estudio TIF</title>
+    <style>
+        :root {
+            --header-bg: #1a252f;
+            --sidebar-bg: #2c3e50;
+            --active-item: #3498db;
+            --text-main: #333;
+            --bg-content: #ffffff;
+            --border-color: #e0e0e0;
+            
+            /* Colores por Módulo */
+            --color-tema7: #2980b9; /* Azul: Sistema */
+            --color-tema8: #27ae60; /* Verde: Prerrequisitos */
+            --color-tema9: #d35400; /* Naranja: POES */
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f7;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #444;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 0 30px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+        header h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; font-weight: 600; }
+        header .meta { font-size: 0.85rem; color: #bdc3c7; text-align: right; }
+
+        /* LAYOUT */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden; 
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+            flex-shrink: 0;
+        }
+        .nav-label {
+            padding: 10px 25px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #95a5a6;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .nav-item {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-left: 5px solid transparent;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            color: #ecf0f1;
+            display: flex;
+            align-items: center;
+        }
+        .nav-item:hover { background-color: rgba(255,255,255,0.05); }
+        .nav-item.active {
+            background-color: rgba(0,0,0,0.2);
+            border-left-color: var(--active-item);
+            font-weight: 600;
+        }
+        .nav-badge {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* CONTENIDO */
+        .content-area {
+            flex: 1;
+            background-color: var(--bg-content);
+            padding: 40px 60px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* TRANSICIONES */
+        .slide-content { display: none; animation: fadeIn 0.4s ease-in-out; max-width: 1100px; margin: 0 auto; }
+        .slide-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TIPOGRAFÍA Y ELEMENTOS */
+        h2 { font-size: 2rem; margin-top: 0; border-bottom: 2px solid #ecf0f1; padding-bottom: 20px; color: #2c3e50; }
+        h3 { font-size: 1.3rem; margin-top: 40px; margin-bottom: 20px; color: #34495e; font-weight: 600; }
+        
+        /* Colores dinámicos por sección */
+        #tema7 h2 { color: var(--color-tema7); border-color: var(--color-tema7); }
+        #tema8 h2 { color: var(--color-tema8); border-color: var(--color-tema8); }
+        #tema9 h2 { color: var(--color-tema9); border-color: var(--color-tema9); }
+
+        p { font-size: 1.05rem; line-height: 1.7; margin-bottom: 20px; text-align: justify; }
+
+        /* LISTAS Y TARJETAS */
+        ul { list-style: none; padding: 0; }
+        li {
+            background: #fff;
+            border: 1px solid #e1e8ed;
+            margin-bottom: 12px;
+            padding: 18px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            font-size: 1rem;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 25px;
+        }
+        li::before {
+            content: "•";
+            color: var(--active-item);
+            font-weight: bold;
+            position: absolute;
+            left: 10px;
+            font-size: 1.2rem;
+        }
+        li strong { color: #2c3e50; font-weight: 700; }
+
+        /* CAJAS DE DATOS TÉCNICOS */
+        .tech-box {
+            background: #f8f9fa;
+            border-left: 4px solid #34495e;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .tech-title {
+            display: block;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* TABLA SIMULADA */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .data-table th { background-color: #f2f2f2; color: #333; }
+
+        /* SIMULADOR */
+        .sim-wrapper {
+            background: #2c3e50;
+            color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .sim-question { font-size: 1.1rem; margin-bottom: 20px; border-left: 4px solid var(--active-item); padding-left: 15px; }
+        .sim-btn {
+            display: block; width: 100%; padding: 15px 20px; margin-bottom: 10px;
+            background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px; cursor: pointer; text-align: left; font-size: 1rem; transition: all 0.2s;
+        }
+        .sim-btn:hover { background: rgba(255,255,255,0.2); transform: translateX(5px); }
+        .feedback-area { margin-top: 15px; padding: 15px; border-radius: 6px; display: none; color: #333; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>MANUAL SIS 2023</h1>
+        <span style="opacity: 0.8; font-size: 0.9rem;">Criterios para el desarrollo y verificación de programas TIF</span>
+    </div>
+    <div class="meta">
+        DGIAAP - SENASICA<br>
+        Documento: MTF-SSN-SIS-02
+    </div>
+</header>
+
+<div class="main-container">
+    <div class="sidebar">
+        <div class="nav-label">Contenido Temático</div>
+        <div class="nav-item active" onclick="navigate('tema7', this)">
+            <span class="nav-badge">07</span> Inocuidad (ISO/NMX)
+        </div>
+        <div class="nav-item" onclick="navigate('tema8', this)">
+            <span class="nav-badge">08</span> Prerrequisitos (BPM)
+        </div>
+        <div class="nav-item" onclick="navigate('tema9', this)">
+            <span class="nav-badge">09</span> POES (SSOP)
+        </div>
+        
+        <div class="nav-label" style="margin-top: 20px;">Práctica</div>
+        <div class="nav-item" onclick="navigate('simulacion', this)" style="color: #f1c40f;">
+            <span class="nav-badge">🎮</span> Simulador de Casos
+        </div>
+    </div>
+
+    <div class="content-area">
+
+        <div id="tema7" class="slide-content active">
+            <h2>7. Aseguramiento de la Inocuidad y Calidad</h2>
+            
+            <p>Este apartado define la estructura organizacional y normativa del Sistema TIF. Su objetivo es analizar la terminología y los principios del sistema de gestión para garantizar que los alimentos no causen daño al consumidor.</p>
+
+            <h3>7.1 Organización de las Empresas Alimentarias</h3>
+            <div class="tech-box">
+                <span class="tech-title">Marco Institucional</span>
+                <p>La <strong>DGIAAP</strong> (Dirección General de Inocuidad Agroalimentaria, Acuícola y Pesquera), a través de la <strong>DETIF</strong> (Dirección de Establecimientos Tipo Inspección Federal), es la autoridad responsable.</p>
+                <p>Sus funciones principales son:</p>
+                <ul>
+                    <li>Garantizar la inspección de bienes de origen animal.</li>
+                    <li>Vigilar las prácticas de bienestar animal y sacrificio humanitario.</li>
+                    <li>Verificar y supervisar los programas de minimización de riesgos.</li>
+                </ul>
+            </div>
+            
+            <p>El Sistema TIF es reconocido internacionalmente, lo que permite la elegibilidad para la exportación mediante sistemas de equivalencia con otros países. Para mantener estas garantías, se establecieron en 2016 los <strong>"Códigos de Entrada"</strong> y <strong>"Códigos de Salida"</strong>, que sirven como criterios estandarizados para que las empresas desarrollen sus programas y el personal oficial los verifique.</p>
+
+            <h3>7.2 Terminología Clave (Glosario SIS)</h3>
+            <table class="data-table">
+                <tr>
+                    <th width="30%">Término</th>
+                    <th>Definición según Manual SIS</th>
+                </tr>
+                <tr>
+                    <td><strong>Inocuidad</strong></td>
+                    <td>La garantía de que los alimentos no causarán daño al consumidor cuando se preparen y consuman de acuerdo con el uso previsto.</td>
+                </tr>
+                <tr>
+                    <td><strong>Contaminación</strong></td>
+                    <td>Introducción o presencia de un agente físico, químico o biológico, no añadido intencionalmente.</td>
+                </tr>
+                <tr>
+                    <td><strong>SRRC</strong></td>
+                    <td>Sistemas de Reducción de Riesgos de Contaminación. Medidas (BPM + POES) para garantizar condiciones zoosanitarias óptimas.</td>
+                </tr>
+                <tr>
+                    <td><strong>MVRATIF</strong></td>
+                    <td>Médico Veterinario Responsable Autorizado en Establecimientos TIF. Responsable de verificar el cumplimiento junto al personal oficial.</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="tema8" class="slide-content">
+            <h2>8. Programas Prerrequisitos: BPM (Código 05)</h2>
+            <p>Las Buenas Prácticas de Manufactura (BPM) son el conjunto de procedimientos, condiciones y controles generales aplicados en el establecimiento. Son la base sobre la cual descansa el sistema HACCP.</p>
+
+            <h3>8.1 Requisitos Documentales (Códigos de Salida A)</h3>
+            <p>El establecimiento debe contar con procedimientos escritos, firmados y fechados para los siguientes rubros:</p>
+
+            <ul>
+                <li><strong>A1. Potabilidad del Agua:</strong> El procedimiento debe garantizar la potabilidad (pozo o red). Se establecen frecuencias de muestreo obligatorias:
+                    <br><strong>Diario:</strong> Cloro residual (en ppm permitidas).
+                    <br><strong>Mensual:</strong> Análisis microbiológico.
+                    <br><strong>Anual:</strong> Análisis fisicoquímico.
+                </li>
+                <li><strong>A2. Mantenimiento:</strong> Programa preventivo y correctivo vigente que abarque todas las áreas, desde el ingreso de ganado hasta producto terminado.</li>
+                <li><strong>A5. Control de Fauna Nociva:</strong> Debe existir contrato o licencia vigente del prestador de servicio. El programa debe incluir:
+                    <br>- Plano actualizado de trampas.
+                    <br>- Rotación de químicos (para evitar resistencia).
+                    <br>- Fichas técnicas de los productos.
+                </li>
+                <li><strong>A12. Higiene del Personal:</strong> Reglamento escrito aplicable a empleados, visitas y contratistas.
+                    <br>- Prohibición de: Alhajas, maquillaje, perfume.
+                    <br>- Obligación de: Lavado de manos, botas, uso correcto de uniforme, cofia y cubrebocas.
+                </li>
+                <li><strong>A15. Salud de los Trabajadores:</strong> Programa para evaluar la salud del personal, avalado por un Médico Cirujano con cédula profesional. Incluye vigilancia de enfermedades infectocontagiosas o de la piel.</li>
+                <li><strong>A18. Ventilación y Condensación:</strong> Procedimientos para controlar la ventilación y evitar la condensación, ya que el goteo de condensados se considera un riesgo de contaminación cruzada.</li>
+                <li><strong>A20. Control de Químicos:</strong> Manejo seguro de químicos de limpieza. Deben estar bajo llave, dosificados correctamente y contar con fichas técnicas que avalen su uso en industria alimentaria.</li>
+            </ul>
+
+            <h3>8.2 Requisitos de Infraestructura (Códigos de Salida B)</h3>
+            <div class="tech-box">
+                <span class="tech-title">Puntos de Verificación en Planta</span>
+                <ul>
+                    <li><strong>Iluminación (B5):</strong> Debe ser adecuada conforme a la NOM-008-ZOO-1994. Las lámparas deben contar con protección anti-estallamiento.</li>
+                    <li><strong>Drenajes (B6):</strong> Deben evitar el reflujo de líquidos. Las trampas de grasa deben estar ubicadas fuera de las áreas de proceso. Las coladeras deben ser de material resistente a la corrosión.</li>
+                    <li><strong>Instalaciones (B3):</strong> Pisos, paredes y techos de material sanitario, impermeable y de fácil lavado. Estructuras aéreas libres de óxido y desprendimientos de pintura.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="tema9" class="slide-content">
+            <h2>9. POES (Código 01)</h2>
+            <p>Procedimientos Operativos Estándares de Saneamiento. A diferencia de las BPM (que son generales), los POES son los procedimientos específicos de limpieza y desinfección diaria.</p>
+
+            <h3>9.1 Estructura del Documento POES (Código A)</h3>
+            <p>Para cumplir con el Manual SIS, el programa escrito debe tener las siguientes características:</p>
+            <ul>
+                <li><strong>Firma (A1):</strong> Debe estar firmado y fechado por la persona de mayor jerarquía en el establecimiento.</li>
+                <li><strong>Clasificación (A2):</strong> Deben dividirse claramente en:
+                    <br>1. <strong>Pre-operacionales:</strong> Antes de iniciar labores.
+                    <br>2. <strong>Operacionales:</strong> Durante el proceso.
+                    <br>3. <strong>Por superficie:</strong> De contacto directo y de no contacto.
+                </li>
+                <li><strong>Detalle Técnico (A4):</strong> Cada procedimiento debe describir:
+                    <br>- Cargo del responsable de la limpieza.
+                    <br>- Método de limpieza paso a paso.
+                    <br>- Equipos y utensilios a utilizar.
+                    <br>- Químicos (nombre, concentración y tiempo de acción).
+                </li>
+                <li><strong>Acciones Correctivas (A6):</strong> Descripción clara de qué hacer si la limpieza falla (restablecer condiciones) y qué hacer con el producto si hubo contaminación.</li>
+            </ul>
+
+            <h3>9.2 Implementación y Verificación (Código B)</h3>
+            <div class="tech-box">
+                <span class="tech-title">El Rol del Veterinario en la Inspección</span>
+                <p><strong>Inspección Pre-operacional (B2):</strong></p>
+                <p>El personal de Calidad de la planta realiza el monitoreo inicial. Una vez que ellos liberan el área, el personal veterinario oficial realiza la verificación para dar el visto bueno de inicio de operaciones. Si el veterinario encuentra suciedad, no se permite el inicio.</p>
+                
+                <p><strong>Inspección Operacional (B3):</strong></p>
+                <p>Se verifica que se mantenga la higiene durante el proceso (ej. esterilización de cuchillos, lavado de manos, limpieza de bandas en descansos).</p>
+            </div>
+
+            <h3>9.3 Mantenimiento de Registros (Código D)</h3>
+            <p>Los registros son la evidencia legal del sistema. Deben:</p>
+            <ul>
+                <li>Estar firmados y fechados.</li>
+                <li>Indicar la hora real de la inspección.</li>
+                <li>Describir desviaciones con precisión (qué, cuánto, dónde).</li>
+                <li>Si es operacional, indicar si hubo producto involucrado (lote, kilos).</li>
+            </ul>
+        </div>
+
+        <div id="simulacion" class="slide-content">
+            <h2>🎮 Simulador de Toma de Decisiones</h2>
+            <p>Como MVRATIF, su firma garantiza la inocuidad. Lea los siguientes escenarios basados en la operación diaria y seleccione la acción correcta según el Manual SIS.</p>
+
+            <div class="sim-wrapper">
+                <div class="sim-question">
+                    <strong>CASO 1: Inspección Pre-Operacional (05:45 AM)</strong><br><br>
+                    Usted revisa el Molino #2. Calidad ya lo liberó, pero al levantar la tapa del sinfín encuentra restos de grasa vieja y carne seca de 2 cm. El gerente de producción presiona para iniciar a las 06:00 AM.
+                </div>
+                
+                <button class="sim-btn" onclick="checkAnswer(1, this)">A) Permitir el inicio bajo protesta y levantar un reporte para que limpien mejor mañana.</button>
+                <button class="sim-btn" onclick="checkAnswer(2, this)">B) DETENER el inicio de esa línea. Ordenar limpieza profunda inmediata y re-verificar antes de liberar.</button>
+                <button class="sim-btn" onclick="checkAnswer(3, this)">C) Retener todo el producto que se molió el día anterior en ese equipo.</button>
+
+                <div class="feedback-area"></div>
+            </div>
+
+            <div class="sim-wrapper" style="border-left: 5px solid #d35400;">
+                <div class="sim-question">
+                    <strong>CASO 2: Incidente Operacional (11:00 AM)</strong><br><br>
+                    Durante el turno, se rompe una manguera hidráulica sobre la mesa de corte. Cae aceite sobre 15 kg de carne. El operario rápidamente lava la carne con agua a presión para quitar el aceite.
+                </div>
+                
+                <button class="sim-btn" onclick="checkAnswer(4, this)">A) Aceptar la acción del operario, ya que el agua a presión elimina el contaminante visible.</button>
+                <button class="sim-btn" onclick="checkAnswer(5, this)">B) Recortar solo la superficie manchada de aceite y reintegrar el resto al proceso.</button>
+                <button class="sim-btn" onclick="checkAnswer(6, this)">C) RECHAZAR la acción. El aceite es contaminante químico. Se debe retener/decomisar el producto afectado, limpiar el área e investigar causa raíz.</button>
+
+                <div class="feedback-area"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function navigate(id, element) {
+        // Ocultar slides
+        document.querySelectorAll('.slide-content').forEach(slide => slide.classList.remove('active'));
+        // Desactivar nav items
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+
+        // Activar seleccionados
+        document.getElementById(id).classList.add('active');
+        element.classList.add('active');
+    }
+
+    function checkAnswer(option, btn) {
+        let feedbackEl = btn.parentElement.querySelector('.feedback-area');
+        let text = "";
+        let isCorrect = false;
+
+        // Reset visual de botones
+        let siblings = btn.parentElement.querySelectorAll('.sim-btn');
+        siblings.forEach(b => {
+            b.style.background = "rgba(255,255,255,0.1)";
+            b.style.color = "white";
+        });
+
+        if (option === 2) {
+            isCorrect = true;
+            text = "✅ CORRECTO. Según el Código 01 (POES), no se puede iniciar operaciones si no se garantiza la limpieza. La acción correctiva inmediata es restablecer la condición sanitaria.";
+        } else if (option === 6) {
+            isCorrect = true;
+            text = "✅ CORRECTO. Según BPM (Código 05), el aceite es un contaminante químico. El agua no lo elimina y puede esparcirlo. Se debe segregar el producto y asegurar la inocuidad.";
+        } else if (option === 1 || option === 4) {
+            text = "❌ INCORRECTO. Permitir esto viola el principio básico de inocuidad. Pone en riesgo la salud pública y la certificación TIF.";
+        } else if (option === 3) {
+            text = "❌ INCORRECTO. Es un hallazgo pre-operacional. Aún no hay producto del día actual involucrado. Lo del día anterior ya fue procesado y su estatus depende de los registros de ayer.";
+        } else {
+            text = "❌ INCORRECTO. Esa acción no garantiza la seguridad del producto.";
+        }
+
+        feedbackEl.style.display = "block";
+        feedbackEl.innerText = text;
+
+        if(isCorrect) {
+            feedbackEl.style.backgroundColor = "#d4edda"; 
+            feedbackEl.style.color = "#155724";
+            btn.style.background = "#2ecc71";
+            btn.style.color = "#fff";
+        } else {
+            feedbackEl.style.backgroundColor = "#fadbd8";
+            feedbackEl.style.color = "#7b241c";
+            btn.style.background = "#e74c3c";
+            btn.style.color = "#fff";
+        }
+    }
+</script>
+
+</body>
+</html>
